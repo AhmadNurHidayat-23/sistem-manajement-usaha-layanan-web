@@ -26,9 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'mobile.auth' => MobileAuthenticate::class,
         ]);
 
-        // Exclude the payment gateway webhook from CSRF — gateway POSTs without a session token
+        // Exclude the payment gateway webhook and locale toggle from CSRF
         $middleware->validateCsrfTokens(except: [
             'payment/webhook',
+            'locale/toggle',
+            'locale',
         ]);
 
         // Biarkan cookie preferensi UI dibaca langsung tanpa enkripsi session

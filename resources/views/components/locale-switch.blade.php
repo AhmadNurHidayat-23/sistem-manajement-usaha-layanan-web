@@ -4,10 +4,9 @@
 
 @php
     $locale = app()->getLocale();
-    $label = $locale === 'en' ? 'EN 🇬🇧' : 'ID 🇮🇩';
     $title = $locale === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English';
 
-    $baseClasses = 'inline-flex items-center justify-center font-semibold text-xs transition-all cursor-pointer select-none border';
+    $baseClasses = 'inline-flex items-center justify-center gap-1.5 font-semibold text-xs transition-all cursor-pointer select-none border';
 
     $variantClasses = match($variant) {
         'topbar' => 'h-9 px-2.5 rounded-lg text-[#101828] dark:text-[#F8FAFC] bg-white dark:bg-[#0E172E] border border-[#E4E7EC] dark:border-[#1E2D4A] hover:bg-[#F5F8FC] dark:hover:bg-[#1E2D4A] shrink-0',
@@ -21,5 +20,13 @@
         {{ $attributes->merge(['class' => "$baseClasses $variantClasses btn-switch-locale"]) }}
         aria-label="{{ $title }}"
         title="{{ $title }}">
-    <span class="locale-label tracking-wide">{{ $label }}</span>
+    <span class="locale-label inline-flex items-center gap-1.5 tracking-wide">
+        @if ($locale === 'en')
+            <x-icons.flag-en />
+            <span>EN</span>
+        @else
+            <x-icons.flag-id />
+            <span>ID</span>
+        @endif
+    </span>
 </button>

@@ -44,6 +44,7 @@ import { initTestimonialCarousel } from './landing/testimonial-carousel.js';
 import { initWorkflowTimeline } from './landing/workflow-timeline.js';
 import { initThemeToggle } from './landing/theme-toggle.js';
 import { initLocaleToggle } from './landing/locale-toggle.js';
+import { initScrollReveal } from './landing/scroll-reveal.js';
 
 // Expose fungsi ke window untuk aksesibilitas global dan inline handler
 window.initCustomSelects = initCustomSelects;
@@ -64,6 +65,7 @@ window.initProfileDropdown = initProfileDropdown;
 window.initNavProgress = initNavProgress;
 window.initShiftModalListeners = initShiftModalListeners;
 window.initTestimonialCarousel = initTestimonialCarousel;
+window.initScrollReveal = initScrollReveal;
 
 export function initApp(root = document) {
     initNavProgress();
@@ -111,6 +113,7 @@ export function initApp(root = document) {
     initTestimonialCarousel();
     initThemeToggle();
     initLocaleToggle(root);
+    initScrollReveal(root);
 }
 
 window.initAllPickers = initApp;

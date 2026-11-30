@@ -38,7 +38,7 @@ export function initHeaderScroll() {
                 });
 
                 if (localeBtn) {
-                    localeBtn.className = 'inline-flex items-center justify-center px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-white border-white/20 hover:bg-white/10';
+                    localeBtn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-white border-white/20 hover:bg-white/10';
                 }
 
                 if (themeBtn) {
@@ -77,7 +77,7 @@ export function initHeaderScroll() {
                 });
 
                 if (localeBtn) {
-                    localeBtn.className = 'inline-flex items-center justify-center px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-[#101828] border-[#E4E7EC] hover:bg-[#F5F8FC]';
+                    localeBtn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-[#101828] border-[#E4E7EC] hover:bg-[#F5F8FC]';
                 }
 
                 if (themeBtn) {
@@ -117,7 +117,7 @@ export function initHeaderScroll() {
             });
 
             if (localeBtn) {
-                localeBtn.className = 'inline-flex items-center justify-center px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-white border-white/30 hover:bg-white/10';
+                localeBtn.className = 'inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-white border-white/30 hover:bg-white/10';
             }
 
             if (themeBtn) {

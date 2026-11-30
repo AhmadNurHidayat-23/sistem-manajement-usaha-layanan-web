@@ -33,9 +33,9 @@
             <div>
                 <h4 class="text-xs font-semibold text-[#101828] dark:text-white uppercase tracking-wider mb-2.5">{{ __('public.footer.branches') }}</h4>
                 <ul class="space-y-1.5 sm:space-y-2 text-xs list-none p-0 m-0 text-[#667085] dark:text-[#94A3B8]">
-                    <li>Barbershop & Studio</li>
-                    <li>Laundry & Shoe Care</li>
-                    <li>Auto Care & Detailing</li>
+                    <li>{{ __('public.categories.barbershop_grooming') }}</li>
+                    <li>{{ __('public.categories.laundry_shoe_care') }}</li>
+                    <li>{{ __('public.categories.auto_care_detailing') }}</li>
                     <li>{{ __('public.footer.standardized_services') }}</li>
                 </ul>
             </div>

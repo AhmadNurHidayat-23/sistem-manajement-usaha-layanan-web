@@ -56,9 +56,9 @@ class LandingNavbarStandardTest extends TestCase
             $content
         );
 
-        // 5. Tombol bahasa ID 🇮🇩 tepat di sebelah kiri tombol Masuk (tanpa tombol Dark Mode di landing page)
+        // 5. Tombol bahasa dengan bendera SVG dan teks ID tepat di sebelah kiri tombol Masuk (tanpa tombol Dark Mode di landing page)
         $this->assertStringContainsString('id="btn-switch-locale"', $content);
-        $this->assertStringContainsString('ID 🇮🇩', $content);
+        $this->assertStringContainsString('<span>ID</span>', $content);
         $this->assertStringNotContainsString('id="theme-toggle-btn"', $content);
         $this->assertStringNotContainsString('id="theme-moon-icon"', $content);
         $this->assertStringNotContainsString('id="theme-sun-icon"', $content);
@@ -78,7 +78,7 @@ class LandingNavbarStandardTest extends TestCase
         // 1. Default request Bahasa Indonesia
         $responseId = $this->get(route('customer.home'));
         $responseId->assertStatus(200);
-        $responseId->assertSee('ID 🇮🇩');
+        $responseId->assertSee('ID');
         $responseId->assertSee('Masuk');
         $responseId->assertSee('BAGAIMANA JIKA');
 
@@ -90,7 +90,7 @@ class LandingNavbarStandardTest extends TestCase
         // 3. Akses kembali dengan session 'en'
         $responseEn = $this->withSession(['locale' => 'en'])->get(route('customer.home'));
         $responseEn->assertStatus(200);
-        $responseEn->assertSee('EN 🇬🇧');
+        $responseEn->assertSee('EN');
         $responseEn->assertSee('Sign In');
         $responseEn->assertSee('WHAT IF');
         $responseEn->assertSee('Choose Branch');

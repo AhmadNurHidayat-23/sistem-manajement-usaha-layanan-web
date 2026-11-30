@@ -1,7 +1,7 @@
 {{-- Cabang Layanan --}}
 @if (isset($availableBranches) && $availableBranches->count())
 <section id="cabang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 scroll-reveal">
         <div>
             <h2 class="text-2xl sm:text-3xl font-bold text-[#101828] dark:text-white tracking-tight m-0">
                 {{ __('public.branches.title') }}
@@ -18,7 +18,7 @@
     </div>
 
     {{-- Layout Tiga Kolom Terbuka dengan Pemisah Vertikal Tipis --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB] dark:divide-[#1E2D4A]">
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB] dark:divide-[#1E2D4A] reveal-group">
         @foreach ($availableBranches as $branch)
             @php
                 $isSelected = isset($currentBranch) && $currentBranch && $currentBranch->id === $branch->id;
@@ -27,11 +27,16 @@
                     'drop_off' => __('public.catalog.drop_off'),
                     default => __('public.catalog.both'),
                 };
+                $categoriesMap = __('public.categories_map');
                 $branchCategories = $branch->services
-                    ? $branch->services->map(fn($s) => $s->category?->name)->filter()->unique()->values()
+                    ? $branch->services->map(fn($s) => $s->category?->name)
+                        ->filter()
+                        ->unique()
+                        ->map(fn($name) => (is_array($categoriesMap) && isset($categoriesMap[$name])) ? $categoriesMap[$name] : $name)
+                        ->values()
                     : collect();
             @endphp
-            <div class="flex flex-col justify-between py-6 md:py-2 px-0 md:px-7 lg:px-9 first:md:pl-0 last:md:pr-0">
+            <div class="flex flex-col justify-between py-6 md:py-2 px-0 md:px-7 lg:px-9 first:md:pl-0 last:md:pr-0 scroll-reveal-item">
                 <div class="space-y-5">
                     {{-- Nama Cabang, Alamat & Telepon --}}
                     <div>

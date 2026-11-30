@@ -1,5 +1,5 @@
 /**
- * Kontrol pergantian bahasa ID 🇮🇩 <-> EN 🇬🇧.
+ * Kontrol pergantian bahasa ID <-> EN.
  * Tampilan dan navigasi sinkron tanpa refresh manual pengguna.
  */
 export function initLocaleToggle(root = document) {
@@ -7,7 +7,10 @@ export function initLocaleToggle(root = document) {
     if (!buttons.length) return;
 
     function switchLocale(e) {
-        if (e) e.preventDefault();
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
 
         const labels = document.querySelectorAll('#locale-label, #mobile-locale-label, .locale-label');
         labels.forEach(el => el.classList.add('opacity-50'));
@@ -16,17 +19,25 @@ export function initLocaleToggle(root = document) {
 
         fetch('/locale/toggle', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': csrfToken,
                 'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
             },
         })
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) {
+                throw new Error(`Locale switch HTTP ${res.status}`);
+            }
+            return res.json();
+        })
         .then(data => {
-            if (data.locale) {
+            if (data && data.locale) {
                 try {
                     localStorage.setItem('simaul_locale', data.locale);
+                    document.cookie = `simaul_locale=${data.locale}; path=/; max-age=31536000; SameSite=Lax`;
                 } catch (err) {}
             }
             window.location.reload();

@@ -50,13 +50,21 @@
 
             {{-- Action Bahasa & Login / Profile --}}
             <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                {{-- Tombol Bahasa Tunggal: ID 🇮🇩 atau EN 🇬🇧 (Tinggi 36px, px 10px) --}}
+                {{-- Tombol Bahasa Tunggal: Bendera SVG di kiri, kode bahasa di kanan (Tinggi 36px, px 10px) --}}
                 <button type="button"
                         id="btn-switch-locale"
-                        class="inline-flex items-center justify-center px-2.5 h-9 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $isHome ? 'text-white border-white/30 hover:bg-white/10' : 'text-[#101828] dark:text-[#F8FAFC] border-[#E4E7EC] dark:border-[#1E2D4A] hover:bg-[#F5F8FC] dark:hover:bg-[#1E2D4A]' }}"
+                        class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $isHome ? 'text-white border-white/30 hover:bg-white/10' : 'text-[#101828] dark:text-[#F8FAFC] border-[#E4E7EC] dark:border-[#1E2D4A] hover:bg-[#F5F8FC] dark:hover:bg-[#1E2D4A]' }}"
                         aria-label="{{ app()->getLocale() === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English' }}"
                         title="{{ app()->getLocale() === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English' }}">
-                    <span id="locale-label" class="tracking-wide">{{ app()->getLocale() === 'en' ? 'EN 🇬🇧' : 'ID 🇮🇩' }}</span>
+                    <span id="locale-label" class="inline-flex items-center gap-1.5 tracking-wide">
+                        @if (app()->getLocale() === 'en')
+                            <x-icons.flag-en />
+                            <span>EN</span>
+                        @else
+                            <x-icons.flag-id />
+                            <span>ID</span>
+                        @endif
+                    </span>
                 </button>
 
                 @if (auth()->check())
@@ -192,8 +200,16 @@
                 <span>{{ __('public.navbar.switch_lang') }}</span>
                 <button type="button"
                         id="mobile-switch-locale"
-                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F5F8FC] border border-[#E4E7EC] text-[#062072] cursor-pointer">
-                    <span id="mobile-locale-label">{{ app()->getLocale() === 'en' ? 'EN 🇬🇧' : 'ID 🇮🇩' }}</span>
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F5F8FC] border border-[#E4E7EC] text-[#062072] cursor-pointer">
+                    <span id="mobile-locale-label" class="inline-flex items-center gap-1.5">
+                        @if (app()->getLocale() === 'en')
+                            <x-icons.flag-en />
+                            <span>EN</span>
+                        @else
+                            <x-icons.flag-id />
+                            <span>ID</span>
+                        @endif
+                    </span>
                 </button>
             </div>
 

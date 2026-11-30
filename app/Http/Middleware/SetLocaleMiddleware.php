@@ -28,9 +28,15 @@ class SetLocaleMiddleware
 
         $response = $next($request);
 
-        // Pastikan cookie simaul_locale selalu sinkron jika belum ada atau berbeda
-        if ($request->cookie('simaul_locale') !== $locale) {
-            $response->headers->setCookie(cookie('simaul_locale', $locale, 60 * 24 * 365, null, null, false, false));
+        // Ambil locale yang aktif setelah request diproses (bisa jadi diubah oleh controller)
+        $activeLocale = App::getLocale();
+        if (! in_array($activeLocale, ['id', 'en'], true)) {
+            $activeLocale = $locale;
+        }
+
+        // Pastikan cookie simaul_locale selalu sinkron dengan locale aktif
+        if ($request->cookie('simaul_locale') !== $activeLocale) {
+            $response->headers->setCookie(cookie('simaul_locale', $activeLocale, 60 * 24 * 365, null, null, false, false));
         }
 
         return $response;

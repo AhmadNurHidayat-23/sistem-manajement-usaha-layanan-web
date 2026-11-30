@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class LocaleController extends Controller
 {
@@ -18,9 +19,15 @@ class LocaleController extends Controller
             ?? $request->cookie('simaul_locale')
             ?? config('app.locale', 'id');
 
-        $newLocale = ($currentLocale === 'en') ? 'id' : 'en';
+        $targetLocale = $request->input('locale') ?? $request->query('locale');
+        if (in_array($targetLocale, ['id', 'en'], true)) {
+            $newLocale = $targetLocale;
+        } else {
+            $newLocale = ($currentLocale === 'en') ? 'id' : 'en';
+        }
 
         $request->session()->put('locale', $newLocale);
+        App::setLocale($newLocale);
 
         $cookie = cookie('simaul_locale', $newLocale, 60 * 24 * 365, null, null, false, false);
 
@@ -32,6 +39,6 @@ class LocaleController extends Controller
             ])->withCookie($cookie);
         }
 
-        return redirect()->back()->withCookie($cookie);
+        return redirect()->back(fallback: '/')->withCookie($cookie);
     }
 }

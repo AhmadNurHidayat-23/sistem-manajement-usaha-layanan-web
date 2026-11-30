@@ -8,10 +8,12 @@ export function copyPromoCode(code, btn) {
         const textEl = btn.querySelector('.btn-text');
         const origText = textEl ? textEl.innerText : btn.innerText;
 
+        const isEn = document.documentElement.lang === 'en';
+        const copiedText = isEn ? 'Copied' : 'Tersalin';
         if (textEl) {
-            textEl.innerText = 'Tersalin';
+            textEl.innerText = copiedText;
         } else {
-            btn.innerText = 'Tersalin';
+            btn.innerText = copiedText;
         }
 
         btn.classList.add('bg-[#062072]', 'text-white', 'border-[#062072]');

@@ -145,7 +145,7 @@ class NavbarSpacingAndLocaleTest extends TestCase
         // 1. Landing Page ID vs EN
         $landingId = $this->withSession(['locale' => 'id'])->get(route('customer.home'));
         $landingId->assertOk();
-        $landingId->assertSee('ID 🇮🇩');
+        $landingId->assertSee('ID');
         $landingId->assertSee('Cabang Layanan');
         $landingId->assertSee('Jam Operasional');
         $landingId->assertSee('Senin – Sabtu (Minggu libur)');
@@ -157,7 +157,7 @@ class NavbarSpacingAndLocaleTest extends TestCase
 
         $landingEn = $this->withSession(['locale' => 'en'])->get(route('customer.home'));
         $landingEn->assertOk();
-        $landingEn->assertSee('EN 🇬🇧');
+        $landingEn->assertSee('EN');
         $landingEn->assertSee('Service Branches');
         $landingEn->assertSee('Operating Hours');
         $landingEn->assertSee('Monday – Saturday (Closed on Sundays)');
